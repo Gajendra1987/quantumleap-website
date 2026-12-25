@@ -11,6 +11,7 @@ import {
 import RoleExplorer from './components/RoleExplorer'
 import PricingSection from './components/PricingSection'
 import RoiCalculator from './components/RoiCalculator'
+import InsightsSection from './components/InsightsSection'
 import PilotModal from './components/PilotModal'
 
 export default function App() {
@@ -57,6 +58,7 @@ export default function App() {
             <a href="#pricing" className="hover:text-indigo-700 transition">Pricing</a>
             <a href="#roi" className="hover:text-indigo-700 transition">ROI Calculator</a>
             <a href="#compare" className="hover:text-indigo-700 transition">Compare</a>
+            <a href="#insights" className="hover:text-indigo-700 transition">Insights</a>
             <a href="#faq" className="hover:text-indigo-700 transition">FAQ</a>
           </nav>
 
@@ -425,6 +427,9 @@ export default function App() {
           </div>
         </section>
 
+        {/* INSIGHTS & WHITE PAPERS HUB */}
+        <InsightsSection onBookPilot={() => openPilot(null)} />
+
         {/* FAQ ACCORDION */}
         <section id="faq" className="py-20 bg-white">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
@@ -500,6 +505,7 @@ export default function App() {
             <a href="#pricing" className="hover:text-white">Pricing</a>
             <a href="#roi" className="hover:text-white">ROI Estimator</a>
             <a href="#compare" className="hover:text-white">Compare</a>
+            <a href="#insights" className="hover:text-white">Insights</a>
             <a href={DEMO_URL} target="_blank" rel="noreferrer" className="hover:text-white">Live Sandbox ↗</a>
           </div>
         </div>

@@ -12,6 +12,7 @@ Links directly to the interactive 6-role sandbox: https://gajendra1987.github.io
 - **Interactive Pricing Module:** Annual vs. 2-Year Prepay toggle, dynamic Student-Count Slider (`300–5,000`), Core (`₹200`), Growth (`₹320`), Enterprise (`₹450 → ₹360`), `₹19,999/yr` Admissions CRM Wedge, and full pass-through add-on transparency.
 - **Year-1 Trustee ROI Calculator:** Computes fee leakage recovery, DSO float gain, SMS → Push/WA savings, ROI multiple, and payback days with 1-click **Copy Summary for Trustee**.
 - **Competitive Comparison Table:** QuantumLeap vs. Entab, Fedena, NextOS & Excel + WA.
+- **Insights & White Papers Hub (`#insights`):** 4 original McKinsey-style ~500-word papers (Fee Leakage, 3-Horizon Student/Teacher KPIs, Right-Sizing AWS/Kafka/Java Cloud Economics, and 48-Hr Switching Blueprint) with category filter pills, executive key takeaways, shareable summaries, and a crisp reader modal.
 - **Academic Calendar Rollout (`Oct–Apr 1`), DPDP Act 2023 Trust Strip, FAQ Accordion & Pilot Brief Modal.**
 
 ## Local Development & Build
