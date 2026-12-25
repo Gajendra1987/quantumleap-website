@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import {
   ArrowRight, ArrowUpRight, ShieldCheck, Zap, Clock, IndianRupee,
   CheckCircle2, ChevronDown, Palette, Lock, Server, FileSpreadsheet,
-  Sparkles, Calendar, AlertTriangle, Check, Minus
+  Sparkles, Calendar, AlertTriangle, Check, Minus, BookOpen
 } from 'lucide-react'
 import {
   DEMO_URL, BRAND_PRESETS, applySiteTheme, GO_LIVE_STEPS,
@@ -11,7 +11,6 @@ import {
 import RoleExplorer from './components/RoleExplorer'
 import PricingSection from './components/PricingSection'
 import RoiCalculator from './components/RoiCalculator'
-import InsightsSection from './components/InsightsSection'
 import PilotModal from './components/PilotModal'
 
 export default function App() {
@@ -58,7 +57,9 @@ export default function App() {
             <a href="#pricing" className="hover:text-indigo-700 transition">Pricing</a>
             <a href="#roi" className="hover:text-indigo-700 transition">ROI Calculator</a>
             <a href="#compare" className="hover:text-indigo-700 transition">Compare</a>
-            <a href="#insights" className="hover:text-indigo-700 transition">Insights</a>
+            <a href="./insights.html" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 hover:text-indigo-700 transition">
+              Insights <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+            </a>
             <a href="#faq" className="hover:text-indigo-700 transition">FAQ</a>
           </nav>
 
@@ -427,8 +428,33 @@ export default function App() {
           </div>
         </section>
 
-        {/* INSIGHTS & WHITE PAPERS HUB */}
-        <InsightsSection onBookPilot={() => openPilot(null)} />
+        {/* COMPACT INSIGHTS & WHITE PAPERS CALLOUT (Opens Dedicated Page) */}
+        <section className="py-10 bg-slate-50 border-b border-slate-200">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-indigo-200 bg-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+              <div className="flex items-start gap-3.5">
+                <div className="h-10 w-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                  <BookOpen className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-700">Insights &amp; White Papers</p>
+                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">
+                    Read our executive briefs on K-12 fee leakage, NEP 2020 &amp; cloud economics.
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">4 research-backed playbooks · Opens in a dedicated reader page</p>
+                </div>
+              </div>
+              <a
+                href="./insights.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-indigo-800 transition"
+              >
+                Open Insights Library <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </section>
 
         {/* FAQ ACCORDION */}
         <section id="faq" className="py-20 bg-white">
@@ -505,7 +531,7 @@ export default function App() {
             <a href="#pricing" className="hover:text-white">Pricing</a>
             <a href="#roi" className="hover:text-white">ROI Estimator</a>
             <a href="#compare" className="hover:text-white">Compare</a>
-            <a href="#insights" className="hover:text-white">Insights</a>
+            <a href="./insights.html" target="_blank" rel="noopener noreferrer" className="hover:text-white">Insights ↗</a>
             <a href={DEMO_URL} target="_blank" rel="noreferrer" className="hover:text-white">Live Sandbox ↗</a>
           </div>
         </div>

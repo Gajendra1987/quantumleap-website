@@ -1,17 +1,36 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { BookOpen, Clock, ArrowRight, ArrowUpRight, X, CheckCircle2, Copy, FileText } from 'lucide-react'
 import { INSIGHT_CATEGORIES, INSIGHTS } from '../data/insightsData'
 import { DEMO_URL } from '../data/siteData'
 
-export default function InsightsSection({ onBookPilot }) {
+export default function InsightsSection({ onBookPilot, standalone = false }) {
   const [category, setCategory] = useState('All')
   const [activePaper, setActivePaper] = useState(null)
   const [copied, setCopied] = useState(false)
 
+  // Deep-link support: insights.html?paper=<id>
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const id = params.get('paper')
+    if (id) {
+      const found = INSIGHTS.find((p) => p.id === id)
+      if (found) setActivePaper(found)
+    }
+  }, [])
+
+  // Escape closes reader modal
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActivePaper(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   const filtered = INSIGHTS.filter((p) => category === 'All' || p.category === category)
 
   const handleCopySummary = async (paper) => {
-    const text = `${paper.title}\n${paper.type} · ${paper.date} (${paper.readTime})\n\nKey Takeaways:\n${paper.keyTakeaways.map((k) => `- ${k}`).join('\n')}\n\nRead full brief: https://gajendra1987.github.io/quantumleap-website/#insights`
+    const text = `${paper.title}\n${paper.type} · ${paper.date} (${paper.readTime})\n\nKey Takeaways:\n${paper.keyTakeaways.map((k) => `- ${k}`).join('\n')}\n\nRead full brief: https://gajendra1987.github.io/quantumleap-website/insights.html?paper=${paper.id}`
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
@@ -20,7 +39,7 @@ export default function InsightsSection({ onBookPilot }) {
   }
 
   return (
-    <section id="insights" className="py-20 bg-white border-b border-slate-200">
+    <section id="insights" className={standalone ? 'py-12 sm:py-16 bg-white' : 'py-20 bg-white border-b border-slate-200'}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header + Filter Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
@@ -28,9 +47,15 @@ export default function InsightsSection({ onBookPilot }) {
             <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-indigo-700">
               <BookOpen className="h-4 w-4" /> Insights &amp; White Papers
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-              Research on Indian K-12 finance, NEP pedagogy &amp; cloud economics.
-            </h2>
+            {standalone ? (
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                Research on Indian K-12 finance, NEP pedagogy &amp; cloud economics.
+              </h1>
+            ) : (
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+                Research on Indian K-12 finance, NEP pedagogy &amp; cloud economics.
+              </h2>
+            )}
             <p className="text-base text-slate-600">
               Field-tested playbooks written for Trustees, Principals, CAs, and school CIOs navigating growth in 2027.
             </p>
