@@ -97,7 +97,7 @@ export default function App() {
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  The zero-training, white-label K-12 School OS that goes live in <strong>48 hours</strong> — with balanced Tally Prime XML, GST-split receipts, WhatsApp alerts, NEP 2020 marksheets, and 3-horizon KPI coaching.
+                  The zero-training, white-label K-12 School OS that goes live in <strong>48 hours</strong> — with an <strong>8-tab School Setup Master</strong>, itemized HSN GST (0% books / 5–12% uniforms), Advance Fee Liability, balanced Tally Prime XML, FY 25–26/26–27 payroll, dynamic NEP marksheets, and need-to-know RBAC.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -157,7 +157,7 @@ export default function App() {
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                       <span className="ml-2 font-mono text-slate-400 truncate">portal.{brand.id}-school.in</span>
                     </div>
-                    <span className="rounded-full px-2 py-0.5 font-bold text-[10px] text-white" style={{ backgroundColor: brand.primary }}>v6.0 Live</span>
+                    <span className="rounded-full px-2 py-0.5 font-bold text-[10px] text-white" style={{ backgroundColor: brand.primary }}>v7.2 Verified</span>
                   </div>
 
                   <div className="p-5 space-y-4">
@@ -187,7 +187,7 @@ export default function App() {
                       </div>
                       <div className="rounded-xl border border-slate-200 border-l-4 border-l-amber-500 p-3">
                         <p className="text-[10px] text-slate-500">Year-1 ROI</p>
-                        <p className="text-lg font-extrabold tabular-nums text-emerald-700">5.0×</p>
+                        <p className="text-lg font-extrabold tabular-nums text-emerald-700">3.3×</p>
                       </div>
                     </div>
 
@@ -200,9 +200,9 @@ export default function App() {
                         <div className="h-full rounded-full bg-indigo-700 w-[94%] transition-all" />
                       </div>
                       <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-semibold">
-                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">SAC 999293 Exempt</span>
-                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">CBSE · ICSE · IB HPC</span>
-                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">3-Horizon KPIs</span>
+                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">HSN 4901 · 0% Books</span>
+                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">8-Tab Setup Master</span>
+                        <span className="rounded bg-white border border-slate-200 px-2 py-0.5 text-slate-700">RBAC &amp; SoD ✓</span>
                       </div>
                     </div>
                   </div>
@@ -220,7 +220,7 @@ export default function App() {
                 ['48 hrs', 'Average CSV/ERP Migration', 'From Excel or Entab to live shadow run'],
                 ['10 sec', 'Offline Classroom Attendance', '3 large mobile taps + auto WA alert'],
                 ['₹0.00', 'Tally Prime XML Variance', 'Balanced Dr/Cr + Journal reversals'],
-                ['4–9×', 'Target Year-1 ROI Multiple', 'Conservative K-12 benchmark model'],
+                ['3–6×', 'CA-Audited Year-1 ROI', 'Incl. 18% non-creditable GST + WA BSP'],
               ].map(([num, label, sub]) => (
                 <div key={label} className="space-y-1">
                   <p className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-white">{num}</p>
@@ -253,8 +253,8 @@ export default function App() {
                 {
                   icon: AlertTriangle,
                   pain: 'Clerks Re-Typing Every Receipt Into Tally',
-                  desc: 'Mixing GST-exempt tuition with 18% taxable uniform sales triggers CA audit nightmares and wastes 12+ clerk hours every single week.',
-                  fix: 'Native SAC 999293/94 split + F8 speed + balanced Tally Prime XML exports.',
+                  desc: 'Mixing GST-exempt tuition with 0% books and 5–12% uniform sales triggers CGST notices and wastes 12+ clerk hours every week.',
+                  fix: 'Itemized HSN GST + Advance Fee Liability + balanced Tally Prime XML & Credit Notes.',
                 },
                 {
                   icon: Clock,
@@ -403,13 +403,22 @@ export default function App() {
 
         {/* TRUST, SECURITY & DPDP STRIP */}
         <section className="py-14 bg-white border-b border-slate-200">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700">Multi-Round InfoSec &amp; CA Audited Design</p>
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">Hardened across 3 independent audit passes (v7.2).</h2>
+              </div>
+              <a href={DEMO_URL} target="_blank" rel="noreferrer" className="text-xs font-bold text-indigo-700 hover:underline inline-flex items-center gap-1 shrink-0">
+                Inspect RBAC &amp; SoD live <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {[
-                { icon: ShieldCheck, title: 'DPDP Act 2023 Ready', desc: 'Verifiable parental consent, zero ads, zero student profiling.' },
-                { icon: Lock, title: 'Postgres RLS Isolation', desc: 'Strict per-school tenant boundaries + immutable audit logs.' },
-                { icon: Server, title: 'India-First Cloud Native', desc: 'Vendor-neutral architecture keeping hosting costs ultra-low.' },
-                { icon: FileSpreadsheet, title: 'You Own Your Data', desc: '1-click CSV, PDF & balanced Tally XML exports anytime.' },
+                { icon: ShieldCheck, title: 'Need-to-Know RBAC & SoD', desc: 'Tab-level isolation across all 8 Setup Masters, masked phones for teachers & role-scoped WA outbox.' },
+                { icon: Lock, title: 'DPDP Act 2023 Opt-In', desc: 'Optional consents default OFF, strictly zero ads, zero behavioral profiling & validated uploads.' },
+                { icon: Server, title: 'CWE-1236 Safe & Zero-XSS', desc: 'Formula-safe UTF-8 BOM CSV exports, XML 1.0 control-char stripping & React-node rich text.' },
+                { icon: FileSpreadsheet, title: 'Prod-Ready Security Blueprint', desc: 'PostgreSQL RLS, WORM hash-chained audit logs, KMS encryption & 6-digit CSPRNG Gate OTPs.' },
               ].map((item) => {
                 const Icon = item.icon
                 return (

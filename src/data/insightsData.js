@@ -24,7 +24,7 @@ export const INSIGHTS = [
     keyTakeaways: [
       'A 1,200-student school charging ₹60,000/yr silently loses ₹13–22 Lakhs annually to unlogged waivers, missed late fines, and slow cash-collection cycles.',
       'Segregating RTE Sec. 12(1)(c) state receivables from parent bad-debt aging immediately sharpens real working-capital visibility.',
-      'Native SAC 999293/999294 vs. 18% taxable billing paired with balanced Tally Prime XML saves 12+ clerk hours per week and eliminates CA audit rework.',
+      'Native SAC 999293/999294 vs. itemized HSN store GST (0% books 4901 / 5–12% uniforms) paired with Advance Fee Liability & balanced Tally Prime XML saves 12+ clerk hours per week.',
     ],
     sections: [
       {
@@ -37,8 +37,8 @@ export const INSIGHTS = [
       {
         heading: 'Why GST Compliance & Tally Sync Break Trust',
         paragraphs: [
-          'Indian school accounting carries strict legal nuance. Core education and school bus transport fees are GST-exempt under SAC 999293 and 999294, settled directly into charitable Trust or Society bank accounts. Ancillary sales—uniforms, books, and store items—often fall under 18% taxable GST routed through separate commercial entities. When systems mingle these lines on one receipt, accountants spend weeks manually reversing and re-typing vouchers into Tally Prime before every quarterly audit.',
-          'Modern schools treat the fee ledger as a statutory double-entry system from day one. Partial payments follow deterministic allocation rules (fine, then exempt tuition, then transport), bounced cheques trigger sequential Journal reversal vouchers instead of silent deletions, and every receipt exports to Tally Prime XML with zero balance variance.',
+          'Indian school accounting carries strict legal nuance. Core education and school bus transport fees are GST-exempt under SAC 999293 and 999294, settled directly into charitable Trust or Society bank accounts. Ancillary store sales follow exact HSN tax slabs—printed textbooks (HSN 4901) are 0% Exempt, uniforms (6205/6203) and notebooks (4820) fall under 5% or 12% GST—routed through separate commercial entities rather than a blunt flat 18% rate. When systems mingle these lines on one receipt, accountants spend weeks manually reversing and re-typing vouchers into Tally Prime before every quarterly audit.',
+          'Modern schools treat the fee ledger as a statutory double-entry system from day one. Partial payments follow deterministic allocation rules (bounce receivable clearing, fine, exempt tuition, transport, then Advance Fee Liability for overpayments), approved waivers emit balanced Credit Notes, bounced cheques trigger sequential Journal reversal vouchers instead of silent deletions, and every receipt exports to Tally Prime XML with zero balance variance.',
         ],
       },
       {

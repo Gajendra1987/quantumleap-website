@@ -7,27 +7,30 @@ export default function RoiCalculator({ students, onChangeStudents, onBookWithRo
   const [smsSpend, setSmsSpend] = useState(140)
   const [copied, setCopied] = useState(false)
 
-  // Conservative McKinsey-style Indian K-12 benchmark assumptions
+  // Audited conservative Indian K-12 benchmark assumptions (matches ERP Command Center v7.2)
   const annualFeePool = students * avgFee
-  const leakageRecovered = Math.round(annualFeePool * 0.018) // 1.8% conservative recovery
-  const dsoFloatGain = Math.round((annualFeePool / 12) * 0.082) // faster collection float at 8.2% p.a.
-  const smsSavings = Math.round(students * smsSpend * 0.72) // push-first cuts SMS by ~72%
+  const leakageRecovered = Math.round(annualFeePool * 0.015) // 1.5% conservative recovery
+  const dsoFloatGain = Math.round((annualFeePool / 12) * 0.06) // faster collection float at 6.0% p.a.
+  const smsSavings = Math.round(students * smsSpend * 0.68) // push-first cuts SMS by ~68%
   const totalBenefit = leakageRecovered + dsoFloatGain + smsSavings
-  const saasCost = Math.max(160000, students * 320) // Growth tier
+  const baseSaasCost = Math.max(160000, students * 320) // Growth tier base
+  const gstOnSaas = Math.round(baseSaasCost * 0.18) // Non-creditable 18% GST for GST-exempt schools
+  const waBspCost = students * 18 // Pass-through Meta WA utility fallback estimate
+  const saasCost = baseSaasCost + gstOnSaas + waBspCost
   const netGain = Math.max(0, totalBenefit - saasCost)
   const roiMultiple = (totalBenefit / Math.max(1, saasCost)).toFixed(1)
-  const paybackDays = Math.max(8, Math.round((saasCost / Math.max(1, totalBenefit)) * 365))
+  const paybackDays = Math.max(12, Math.round((saasCost / Math.max(1, totalBenefit)) * 365))
 
   const handleCopySummary = async () => {
     const text = [
       `QuantumLeap Year-1 ROI Estimate (${students.toLocaleString('en-IN')} students · Avg Fee ${formatINR(avgFee)}/yr)`,
-      `- Fee leakage recovered (1.8% conservative): ${formatCompactINR(leakageRecovered)}`,
-      `- Cash-flow float gain (faster UPI collections): ${formatCompactINR(dsoFloatGain)}`,
-      `- SMS → Push/WA messaging savings: ${formatCompactINR(smsSavings)}`,
+      `- Fee leakage recovered (1.5% conservative): ${formatCompactINR(leakageRecovered)}`,
+      `- Cash-flow float gain (faster UPI collections @ 6%): ${formatCompactINR(dsoFloatGain)}`,
+      `- SMS → Push/WA messaging savings (68%): ${formatCompactINR(smsSavings)}`,
       `= Total Estimated Benefit: ${formatCompactINR(totalBenefit)} / yr`,
-      `- QuantumLeap Growth SaaS (₹320/student): ${formatCompactINR(saasCost)} / yr`,
+      `- All-In Growth Cash Cost (₹320/st + 18% non-creditable GST + ₹18 WA BSP): ${formatCompactINR(saasCost)} / yr`,
       `=> Net Year-1 Gain: ${formatCompactINR(netGain)} | ROI: ${roiMultiple}x | Payback: ~${paybackDays} days`,
-      `Live Sandbox: https://gajendra1987.github.io/quantumleap-erp-demo/`,
+      `Live Sandbox (v7.2): https://gajendra1987.github.io/quantumleap-erp-demo/`,
     ].join('\n')
     try {
       await navigator.clipboard.writeText(text)
@@ -50,7 +53,7 @@ export default function RoiCalculator({ students, onChangeStudents, onBookWithRo
               Calculate your exact Year-1 payback before you book a call.
             </h2>
             <p className="text-sm sm:text-base text-slate-300">
-              Built on conservative Indian private K-12 benchmarks: 1.8% fee leakage recovery (silent concessions + missed late fines), faster UPI float, and Push-first SMS savings.
+              Built on CA-audited conservative Indian K-12 benchmarks: 1.5% fee leakage recovery, 6% UPI float gain, and <strong className="text-white">all-in cash cost</strong> including 18% non-creditable GST + WhatsApp BSP pass-through.
             </p>
           </div>
           <button
@@ -92,7 +95,7 @@ export default function RoiCalculator({ students, onChangeStudents, onBookWithRo
 
             <div className="pt-3 border-t border-slate-700 text-xs text-slate-400 space-y-1">
               <p>Annual Fee Pool: <strong className="text-slate-200 tabular-nums">{formatCompactINR(annualFeePool)}</strong></p>
-              <p>Assumptions: 1.8% leakage recovery · 30-day DSO float gain @ 8.2% · 72% SMS → Push/WA cut.</p>
+              <p>Assumptions: 1.5% leakage recovery · DSO float @ 6.0% · 68% SMS → Push/WA cut · +18% non-creditable GST &amp; ₹18/st WA BSP included in cost.</p>
             </div>
           </div>
 
@@ -118,11 +121,11 @@ export default function RoiCalculator({ students, onChangeStudents, onBookWithRo
 
             <div className="space-y-2.5 text-sm">
               {[
-                ['Fee Leakage Recovered (1.8% of pool)', leakageRecovered, 'text-emerald-700'],
-                ['Cash-Flow / DSO Float Gain (UPI 1-Tap)', dsoFloatGain, 'text-emerald-700'],
-                ['SMS → Free Push / WA Savings (72%)', smsSavings, 'text-emerald-700'],
+                ['Fee Leakage Recovered (1.5% of pool)', leakageRecovered, 'text-emerald-700'],
+                ['Cash-Flow / DSO Float Gain (UPI 1-Tap @ 6%)', dsoFloatGain, 'text-emerald-700'],
+                ['SMS → Free Push / WA Savings (68%)', smsSavings, 'text-emerald-700'],
                 ['Total Estimated Annual Benefit', totalBenefit, 'text-slate-900 font-extrabold'],
-                ['Less: QuantumLeap Growth (₹320/student)', -saasCost, 'text-rose-700'],
+                [`Less: All-In Cost (Base ${formatCompactINR(baseSaasCost)} + 18% GST + WA)`, -saasCost, 'text-rose-700'],
               ].map(([label, val, cls], idx) => (
                 <div key={label} className={`flex items-center justify-between ${idx === 3 ? 'pt-2.5 border-t border-slate-200' : ''}`}>
                   <span className={idx === 3 ? 'font-bold text-slate-900' : 'text-slate-600'}>{label}</span>

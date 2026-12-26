@@ -107,7 +107,7 @@ export default function PricingSection({ students, onChangeStudents, billing, on
                     <span className="text-xs font-medium text-slate-500">/ student / yr</span>
                   </div>
                   <p className="text-xs font-semibold text-indigo-800 mt-1 tabular-nums">
-                    ≈ ₹{monthlyPerKid}/student/month · Est. {formatCompactINR(annualTotal)}/yr
+                    ≈ ₹{monthlyPerKid}/student/month · Est. {formatCompactINR(annualTotal)}/yr <span className="text-slate-500 font-normal">(excl. 18% GST)</span>
                   </p>
                   {floorApplied && (
                     <p className="text-[11px] text-amber-800 mt-1 inline-flex items-center gap-1">
